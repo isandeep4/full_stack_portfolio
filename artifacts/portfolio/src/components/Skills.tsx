@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { SiTypescript, SiJavascript, SiReact, SiPython, SiGo, SiRust, SiNodedotjs, SiTailwindcss, SiNextdotjs, SiDocker, SiPostgresql, SiMongodb } from "react-icons/si";
+import { FaJava } from "react-icons/fa";
 
 const skills = [
+  { name: "Java", icon: FaJava, color: "#5382a1" },
   { name: "TypeScript", icon: SiTypescript, color: "#3178c6" },
   { name: "JavaScript", icon: SiJavascript, color: "#f7df1e" },
   { name: "React", icon: SiReact, color: "#61dafb" },
