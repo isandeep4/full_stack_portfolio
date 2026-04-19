@@ -1,0 +1,15 @@
+failed to load config from /mnt/c/Users/isand/Downloads/Dev-Portfolio-Showcase/Dev-Portfolio-Showcase/artifacts/portfolio/vite.config.ts
+error when starting dev server:
+Error: PORT environment variable is required but was not provided.
+    at file:///mnt/c/Users/isand/Downloads/Dev-Portfolio-Showcase/Dev-Portfolio-Showcase/artifacts/portfolio/node_modules/.vite-temp/vite.config.ts.timestamp-1776624435161-bcd4f4045cee78.mjs:10:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async loadConfigFromBundledFile (file:///mnt/c/Users/isand/Downloads/Dev-Portfolio-Showcase/Dev-Portfolio-Showcase/node_modules/.pnpm/vite@7.3.2_@types+node@25.3.5_jiti@2.6.1_lightningcss@1.31.1_tsx@4.21.0_yaml@2.8.2/node_modules/vite/dist/node/chunks/config.js:35920:12)
+    at async bundleAndLoadConfigFile (file:///mnt/c/Users/isand/Downloads/Dev-Portfolio-Showcase/Dev-Portfolio-Showcase/node_modules/.pnpm/vite@7.3.2_@types+node@25.3.5_jiti@2.6.1_lightningcss@1.31.1_tsx@4.21.0_yaml@2.8.2/node_modules/vite/dist/node/chunks/config.js:35808:17)
+    at async loadConfigFromFile (file:///mnt/c/Users/isand/Downloads/Dev-Portfolio-Showcase/Dev-Portfolio-Showcase/node_modules/.pnpm/vite@7.3.2_@types+node@25.3.5_jiti@2.6.1_lightningcss@1.31.1_tsx@4.21.0_yaml@2.8.2/node_modules/vite/dist/node/chunks/config.js:35775:42)
+    at async resolveConfig (file:///mnt/c/Users/isand/Downloads/Dev-Portfolio-Showcase/Dev-Portfolio-Showcase/node_modules/.pnpm/vite@7.3.2_@types+node@25.3.5_jiti@2.6.1_lightningcss@1.31.1_tsx@4.21.0_yaml@2.8.2/node_modules/vite/dist/node/chunks/config.js:35424:22)
+    at async _createServer (file:///mnt/c/Users/isand/Downloads/Dev-Portfolio-Showcase/Dev-Portfolio-Showcase/node_modules/.pnpm/vite@7.3.2_@types+node@25.3.5_jiti@2.6.1_lightningcss@1.31.1_tsx@4.21.0_yaml@2.8.2/node_modules/vite/dist/node/chunks/config.js:25365:67)
+    at async CAC.<anonymous> (file:///mnt/c/Users/isand/Downloads/Dev-Portfolio-Showcase/Dev-Portfolio-Showcase/node_modules/.pnpm/vite@7.3.2_@types+node@25.3.5_jiti@2.6.1_lightningcss@1.31.1_tsx@4.21.0_yaml@2.8.2/node_modules/vite/dist/node/cli.js:572:18)
+/mnt/c/Users/isand/Downloads/Dev-Portfolio-Showcase/Dev-Portfolio-Showcase/artifacts/portfolio:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @workspace/portfolio@0.0.0 dev: `vite --config vite.config.ts --host 0.0.0.0`
+Exit status 1
