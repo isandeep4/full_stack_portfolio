@@ -23,7 +23,7 @@ export function Footer() {
             <Github className="h-5 w-5" />
           </a>
           <a 
-            href="mailto:hello@example.com" 
+            href="mailto:isandeepsahoo@outlook.com" 
             className="p-2 text-muted-foreground hover:text-foreground hover:bg-secondary rounded-lg transition-colors"
             data-testid="link-footer-email"
             aria-label="Email"
