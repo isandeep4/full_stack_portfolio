@@ -64,8 +64,9 @@ export function Hero() {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="flex items-center gap-3 text-muted-foreground font-mono text-sm"
               >
-                <span>Software Engineer</span>
+                <span>Full-Stack Engineer</span>
                 <span className="w-8 h-px bg-border"></span>
+                <span>Systems &amp; Platform</span>
               </motion.div>
               
               <motion.h1
@@ -85,7 +86,7 @@ export function Hero() {
               transition={{ duration: 0.5, delay: 0.4 }}
               className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed"
             >
-              {profile?.bio || "Building elegant, high-performance web applications with precision and purpose. Focused on clean code and exceptional user experiences."}
+              I build products end to end: React and TypeScript interfaces, Java and Node services, and the caching, messaging and API layers underneath them.
             </motion.p>
 
             <motion.div
@@ -103,6 +104,13 @@ export function Hero() {
               >
                 <Github className="h-5 w-5" />
                 <span>GitHub</span>
+              </a>
+              <a
+                href="#system-design"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-border text-foreground font-medium hover:bg-secondary transition-colors"
+                data-testid="link-system-design-hero"
+              >
+                <span>System designs</span>
               </a>
               <a
                 href="#contact"

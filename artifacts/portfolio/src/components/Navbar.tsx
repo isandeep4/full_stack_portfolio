@@ -4,8 +4,10 @@ import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About Me", href: "#about" },
+  { label: "About", href: "#about" },
+  { label: "Stack", href: "#skills" },
+  { label: "System Design", href: "#system-design" },
+  { label: "Platform", href: "#platform" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
@@ -19,7 +21,7 @@ export function Navbar() {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      const sections = ["home", "about", "projects", "contact"];
+      const sections = ["home", "about", "skills", "system-design", "platform", "projects", "contact"];
       for (const id of [...sections].reverse()) {
         const el = document.getElementById(id);
         if (el) {
@@ -76,7 +78,7 @@ export function Navbar() {
                 href={href}
                 onClick={(e) => handleNavClick(e, href)}
                 data-testid={`nav-link-${id}`}
-                className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`relative px-3 py-2 rounded-lg whitespace-nowrap text-sm font-medium transition-colors ${
                   isActive
                     ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground"

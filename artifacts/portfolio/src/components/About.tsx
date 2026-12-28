@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Terminal, Code2, Cpu } from "lucide-react";
+import { Workflow, Layers, Boxes } from "lucide-react";
 
 export function About() {
   return (
@@ -19,13 +19,13 @@ export function About() {
             className="space-y-6 text-lg text-muted-foreground leading-relaxed"
           >
             <p>
-              I am a software engineer focused on building robust, scalable applications. I believe in the power of well-structured code and thoughtful architecture to solve complex problems.
+              I am a full-stack engineer. I build the interface, the service behind it and the infrastructure both depend on, and I care most about where those three meet.
             </p>
             <p>
-              My approach combines technical precision with an eye for user experience. I don't just write code; I craft solutions that perform beautifully under the hood while providing intuitive interfaces for users.
+              On the frontend that means React, Next.js and TypeScript. On the backend it means Java and Node services, with the concurrency, caching and messaging problems that come with them. I have built a thread-safe cache and an event bus from scratch to understand those problems properly.
             </p>
             <p>
-              When I'm not pushing commits, I'm usually exploring new tools, contributing to open source, or diving deep into system design patterns.
+              I start from the design: what the system must guarantee, what it gives up to do so, and how it fails. Then I write the code.
             </p>
           </motion.div>
 
@@ -37,24 +37,24 @@ export function About() {
             className="grid gap-6"
           >
             <div className="p-6 rounded-xl border border-border bg-card flex gap-4 hover:border-primary/50 transition-colors duration-300">
-              <Terminal className="h-6 w-6 text-primary shrink-0" />
+              <Workflow className="h-6 w-6 text-primary shrink-0" />
               <div>
-                <h3 className="font-semibold text-foreground mb-1">Architecture First</h3>
-                <p className="text-sm text-muted-foreground">Systems designed to scale smoothly and remain maintainable over time.</p>
+                <h3 className="font-semibold text-foreground mb-1">Design before code</h3>
+                <p className="text-sm text-muted-foreground">Guarantees, trade-offs and failure modes are written down before the first commit.</p>
               </div>
             </div>
             <div className="p-6 rounded-xl border border-border bg-card flex gap-4 hover:border-primary/50 transition-colors duration-300">
-              <Code2 className="h-6 w-6 text-primary shrink-0" />
+              <Layers className="h-6 w-6 text-primary shrink-0" />
               <div>
-                <h3 className="font-semibold text-foreground mb-1">Clean Code</h3>
-                <p className="text-sm text-muted-foreground">Writing software that is readable, testable, and robust.</p>
+                <h3 className="font-semibold text-foreground mb-1">End-to-end ownership</h3>
+                <p className="text-sm text-muted-foreground">From the React component to the API contract to the data store behind it.</p>
               </div>
             </div>
             <div className="p-6 rounded-xl border border-border bg-card flex gap-4 hover:border-primary/50 transition-colors duration-300">
-              <Cpu className="h-6 w-6 text-primary shrink-0" />
+              <Boxes className="h-6 w-6 text-primary shrink-0" />
               <div>
-                <h3 className="font-semibold text-foreground mb-1">Performance</h3>
-                <p className="text-sm text-muted-foreground">Optimizing across the stack for lightning-fast user experiences.</p>
+                <h3 className="font-semibold text-foreground mb-1">Platform thinking</h3>
+                <p className="text-sm text-muted-foreground">Shared building blocks with small APIs, so the next feature is cheaper than the last.</p>
               </div>
             </div>
           </motion.div>

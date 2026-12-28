@@ -12,6 +12,7 @@ interface Repository {
   forks_count: number;
   language: string;
   updated_at: string;
+  fork: boolean;
 }
 
 const LANGUAGE_COLORS: Record<string, string> = {
@@ -47,7 +48,7 @@ export function GitHubProjects() {
           <div>
             <h2 className="text-3xl font-bold tracking-tight mb-4">Selected Work</h2>
             <p className="text-muted-foreground text-lg max-w-2xl">
-              A collection of open-source projects, experiments, and contributions. Sorted by recent activity.
+              Three case studies with architecture diagrams and real code, followed by my most recently updated repositories.
             </p>
           </div>
           <a 

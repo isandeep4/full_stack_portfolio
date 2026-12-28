@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
-import { SiTypescript, SiJavascript, SiReact, SiPython, SiGo, SiRust, SiNodedotjs, SiTailwindcss, SiNextdotjs, SiDocker, SiPostgresql, SiMongodb } from "react-icons/si";
+import type { ComponentType } from "react";
+import { Cloud } from "lucide-react";
+import { SiTypescript, SiJavascript, SiReact, SiPython, SiGo, SiRust, SiNodedotjs, SiTailwindcss, SiNextdotjs, SiDocker, SiPostgresql, SiMongodb, SiExpress, SiGraphql, SiOpenapiinitiative, SiPnpm, SiVite } from "react-icons/si";
 
 function JavaIcon({ className }: { className?: string }) {
   return (
@@ -9,20 +11,65 @@ function JavaIcon({ className }: { className?: string }) {
   );
 }
 
-const skills = [
-  { name: "Java", icon: JavaIcon, color: "#5382a1" },
-  { name: "TypeScript", icon: SiTypescript, color: "#3178c6" },
-  { name: "JavaScript", icon: SiJavascript, color: "#f7df1e" },
-  { name: "React", icon: SiReact, color: "#61dafb" },
-  { name: "Next.js", icon: SiNextdotjs, color: "#000000", darkColor: "#ffffff" },
-  { name: "Node.js", icon: SiNodedotjs, color: "#339933" },
-  { name: "Python", icon: SiPython, color: "#3776ab" },
-  { name: "Go", icon: SiGo, color: "#00add8" },
-  { name: "Rust", icon: SiRust, color: "#000000", darkColor: "#dea584" },
-  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06b6d4" },
-  { name: "PostgreSQL", icon: SiPostgresql, color: "#336791" },
-  { name: "MongoDB", icon: SiMongodb, color: "#47a248" },
-  { name: "Docker", icon: SiDocker, color: "#2496ed" },
+interface Skill {
+  name: string;
+  icon: ComponentType<{ className?: string }>;
+}
+
+const layers: { layer: string; summary: string; skills: Skill[] }[] = [
+  {
+    layer: "Frontend",
+    summary: "Interfaces and client state",
+    skills: [
+      { name: "React", icon: SiReact },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+    ],
+  },
+  {
+    layer: "Backend",
+    summary: "Services, APIs and concurrency",
+    skills: [
+      { name: "Java", icon: JavaIcon },
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express", icon: SiExpress },
+      { name: "GraphQL", icon: SiGraphql },
+      { name: "Python", icon: SiPython },
+      { name: "Go", icon: SiGo },
+      { name: "Rust", icon: SiRust },
+    ],
+  },
+  {
+    layer: "Data",
+    summary: "Storage and modelling",
+    skills: [
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "MongoDB", icon: SiMongodb },
+    ],
+  },
+  {
+    layer: "Platform",
+    summary: "Runtime, contracts and tooling",
+    skills: [
+      { name: "Docker", icon: SiDocker },
+      { name: "AWS Lambda", icon: Cloud },
+      { name: "OpenAPI", icon: SiOpenapiinitiative },
+      { name: "pnpm workspaces", icon: SiPnpm },
+      { name: "Vite", icon: SiVite },
+    ],
+  },
+];
+
+const concepts = [
+  "Concurrency control",
+  "Caching and eviction",
+  "Pub/Sub messaging",
+  "Event replay",
+  "Retry and dead letter queues",
+  "Contract-first APIs",
+  "Async pipelines",
 ];
 
 const container = {
@@ -30,14 +77,14 @@ const container = {
   show: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1
+      staggerChildren: 0.05
     }
   }
 };
 
 const item = {
   hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
+  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } }
 };
 
 export function Skills() {
@@ -45,38 +92,59 @@ export function Skills() {
     <section className="py-24 relative" id="skills">
       <div className="max-w-4xl mx-auto px-6 md:px-12">
         <div className="mb-12">
-          <h2 className="text-3xl font-bold tracking-tight mb-4">Technical Arsenal</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-4">Across the Stack</h2>
           <p className="text-muted-foreground text-lg max-w-2xl">
-            Tools and technologies I use to bring ideas to life. I focus on choosing the right tool for the job, prioritizing performance, maintainability, and developer experience.
+            What I reach for at each layer, from the browser down to the runtime the services sit on.
           </p>
         </div>
 
-        <motion.div 
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4"
-        >
-          {skills.map((skill) => (
-            <motion.div
-              key={skill.name}
-              variants={item}
-              className="flex flex-col items-center justify-center p-6 bg-card border border-border rounded-xl hover:border-primary/50 transition-colors group cursor-default"
-              data-testid={`card-skill-${skill.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
-            >
-              <skill.icon 
-                className="h-10 w-10 mb-3 text-muted-foreground group-hover:text-foreground transition-colors duration-300"
-                style={{
-                  transition: "color 0.3s ease",
-                }}
-              />
-              <span className="text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors">
-                {skill.name}
-              </span>
-            </motion.div>
+        <div className="space-y-8">
+          {layers.map(({ layer, summary, skills }) => (
+            <div key={layer} className="grid md:grid-cols-[10rem_1fr] gap-4 md:gap-8 items-start">
+              <div>
+                <h3 className="font-semibold text-foreground">{layer}</h3>
+                <p className="text-sm text-muted-foreground mt-1">{summary}</p>
+              </div>
+              <motion.div
+                variants={container}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-50px" }}
+                className="flex flex-wrap gap-3"
+              >
+                {skills.map((skill) => (
+                  <motion.div
+                    key={skill.name}
+                    variants={item}
+                    className="flex items-center gap-2.5 px-4 py-3 bg-card border border-border rounded-xl hover:border-primary/50 transition-colors group cursor-default"
+                    data-testid={`card-skill-${skill.name.toLowerCase().replace(/[^a-z0-9]/g, "-")}`}
+                  >
+                    <skill.icon className="h-5 w-5 text-muted-foreground group-hover:text-foreground transition-colors duration-300" />
+                    <span className="text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors">
+                      {skill.name}
+                    </span>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
+
+        <div className="mt-12 pt-8 border-t border-border">
+          <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-4">
+            Design topics I have built, not just read about
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {concepts.map((concept) => (
+              <span
+                key={concept}
+                className="text-xs font-mono px-3 py-1.5 rounded-md bg-card border border-border text-muted-foreground"
+              >
+                {concept}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

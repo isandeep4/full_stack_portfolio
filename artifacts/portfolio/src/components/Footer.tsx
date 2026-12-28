@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { Github, Mail, Linkedin, Twitter } from "lucide-react";
+import { Github, Mail } from "lucide-react";
 
 export function Footer() {
   return (

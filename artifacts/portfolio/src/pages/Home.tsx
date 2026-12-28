@@ -1,6 +1,8 @@
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { Skills } from "@/components/Skills";
+import { SystemDesign } from "@/components/SystemDesign";
+import { Platform } from "@/components/Platform";
 import { GitHubProjects } from "@/components/GitHubProjects";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
@@ -16,6 +18,8 @@ export default function Home() {
         <Hero />
         <About />
         <Skills />
+        <SystemDesign />
+        <Platform />
         <GitHubProjects />
       </main>
 
