@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
-import { experience } from "@/data/experience";
+import { ExternalLink, GraduationCap } from "lucide-react";
+import { experience, education } from "@/data/experience";
 
 export function Experience() {
   if (experience.length === 0) return null;
@@ -85,6 +85,51 @@ export function Experience() {
             </motion.li>
           ))}
         </ol>
+
+        {education.length > 0 && (
+          <div className="mt-16">
+            <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-4">Education</p>
+            <div className="space-y-4">
+              {education.map((d) => (
+                <motion.div
+                  key={`${d.school}-${d.degree}`}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.4 }}
+                  className="flex gap-4 p-6 rounded-xl border border-border bg-card"
+                  data-testid="item-education"
+                >
+                  <GraduationCap className="h-6 w-6 text-primary shrink-0 mt-0.5" aria-hidden />
+                  <div className="flex-1">
+                    <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 mb-1">
+                      <h3 className="text-lg font-semibold text-foreground">
+                        {d.degree}, {d.field}
+                      </h3>
+                      <p className="text-sm font-mono text-muted-foreground shrink-0">{d.period}</p>
+                    </div>
+                    <p className="text-muted-foreground mb-4">
+                      {d.school}
+                      {d.location && `, ${d.location}`}
+                    </p>
+                    {d.focus.length > 0 && (
+                      <div className="flex flex-wrap gap-2">
+                        {d.focus.map((topic) => (
+                          <span
+                            key={topic}
+                            className="text-xs font-mono px-2 py-0.5 rounded-md bg-background border border-border text-muted-foreground"
+                          >
+                            {topic}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

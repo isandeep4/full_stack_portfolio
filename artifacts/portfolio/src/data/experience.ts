@@ -94,3 +94,25 @@ export const experience: Role[] = [
     stack: ["Node.js", "Angular", "MySQL", "Jenkins", "Prometheus", "Grafana", "Jest", "Cypress"],
   },
 ];
+
+export interface Degree {
+  degree: string;
+  field: string;
+  school: string;
+  location?: string;
+  /** Shown as written, for example "Graduated Apr 2022". */
+  period: string;
+  focus: string[];
+}
+
+/** Shown under the experience timeline. Leave empty to hide it. */
+export const education: Degree[] = [
+  {
+    degree: "Master of Science",
+    field: "Computer Science",
+    school: "University of Alberta",
+    location: "Canada",
+    period: "Graduated Apr 2022",
+    focus: ["Machine Learning", "Computer Vision", "Deep Learning", "CNNs", "Python", "Three.js", "Plotly", "Unity"],
+  },
+];
