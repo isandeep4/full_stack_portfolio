@@ -2,9 +2,11 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { experience } from "@/data/experience";
 
 const navLinks = [
   { label: "About", href: "#about" },
+  ...(experience.length > 0 ? [{ label: "Experience", href: "#experience" }] : []),
   { label: "Stack", href: "#skills" },
   { label: "System Design", href: "#system-design" },
   { label: "Platform", href: "#platform" },
@@ -21,7 +23,7 @@ export function Navbar() {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      const sections = ["home", "about", "skills", "system-design", "platform", "projects", "contact"];
+      const sections = ["home", "about", "experience", "skills", "system-design", "platform", "projects", "contact"];
       for (const id of [...sections].reverse()) {
         const el = document.getElementById(id);
         if (el) {
@@ -68,7 +70,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1" data-testid="nav-desktop">
+        <nav className="hidden lg:flex items-center gap-1" data-testid="nav-desktop">
           {navLinks.map(({ label, href }) => {
             const id = href.replace("#", "");
             const isActive = active === id;
@@ -102,7 +104,7 @@ export function Navbar() {
           <ThemeToggle />
           {/* Mobile hamburger */}
           <button
-            className="md:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+            className="lg:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Toggle menu"
             data-testid="button-mobile-menu"
@@ -120,7 +122,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden border-t border-border bg-background/95 backdrop-blur-md overflow-hidden"
+            className="lg:hidden border-t border-border bg-background/95 backdrop-blur-md overflow-hidden"
             data-testid="nav-mobile"
           >
             <nav className="flex flex-col gap-1 px-6 py-4">

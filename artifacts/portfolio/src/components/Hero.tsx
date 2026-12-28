@@ -64,7 +64,7 @@ export function Hero() {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="flex items-center gap-3 text-muted-foreground font-mono text-sm"
               >
-                <span>Full-Stack Engineer</span>
+                <span>Senior Full-Stack Engineer</span>
                 <span className="w-8 h-px bg-border"></span>
                 <span>Systems &amp; Platform</span>
               </motion.div>
@@ -86,7 +86,7 @@ export function Hero() {
               transition={{ duration: 0.5, delay: 0.4 }}
               className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed"
             >
-              I build products end to end: React and TypeScript interfaces, Java and Node services, and the caching, messaging and API layers underneath them.
+              Nine years across frontend, backend and infrastructure: React and TypeScript interfaces, Node.js services, and the cloud, container and CI/CD platforms they run on.
             </motion.p>
 
             <motion.div

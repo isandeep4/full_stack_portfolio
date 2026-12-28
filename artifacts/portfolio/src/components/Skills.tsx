@@ -1,7 +1,13 @@
 import { motion } from "framer-motion";
 import type { ComponentType } from "react";
-import { Cloud } from "lucide-react";
-import { SiTypescript, SiJavascript, SiReact, SiPython, SiNodedotjs, SiTailwindcss, SiNextdotjs, SiDocker, SiPostgresql, SiMongodb, SiExpress, SiGraphql, SiOpenapiinitiative, SiPnpm, SiVite } from "react-icons/si";
+import { Cloud, Boxes } from "lucide-react";
+import {
+  SiTypescript, SiReact, SiNextdotjs, SiAngular, SiRedux, SiStorybook, SiTailwindcss,
+  SiNodedotjs, SiExpress, SiOpenapiinitiative, SiGraphql, SiPython,
+  SiPostgresql, SiMysql, SiMongodb,
+  SiKubernetes, SiRedhatopenshift, SiDocker, SiJenkins, SiPrometheus, SiGrafana,
+  SiJest, SiTestinglibrary, SiCypress,
+} from "react-icons/si";
 
 function JavaIcon({ className }: { className?: string }) {
   return (
@@ -21,20 +27,23 @@ const layers: { layer: string; summary: string; skills: Skill[] }[] = [
     layer: "Frontend",
     summary: "Interfaces and client state",
     skills: [
+      { name: "TypeScript", icon: SiTypescript },
       { name: "React", icon: SiReact },
       { name: "Next.js", icon: SiNextdotjs },
-      { name: "TypeScript", icon: SiTypescript },
-      { name: "JavaScript", icon: SiJavascript },
+      { name: "Angular", icon: SiAngular },
+      { name: "Redux", icon: SiRedux },
+      { name: "Storybook", icon: SiStorybook },
       { name: "Tailwind CSS", icon: SiTailwindcss },
     ],
   },
   {
     layer: "Backend",
-    summary: "Services, APIs and concurrency",
+    summary: "Services, APIs and integration",
     skills: [
-      { name: "Java", icon: JavaIcon },
       { name: "Node.js", icon: SiNodedotjs },
       { name: "Express", icon: SiExpress },
+      { name: "Java", icon: JavaIcon },
+      { name: "REST / OpenAPI", icon: SiOpenapiinitiative },
       { name: "GraphQL", icon: SiGraphql },
       { name: "Python", icon: SiPython },
     ],
@@ -44,30 +53,47 @@ const layers: { layer: string; summary: string; skills: Skill[] }[] = [
     summary: "Storage and modelling",
     skills: [
       { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "MySQL", icon: SiMysql },
       { name: "MongoDB", icon: SiMongodb },
     ],
   },
   {
-    layer: "Platform",
-    summary: "Runtime, contracts and tooling",
+    layer: "Infrastructure",
+    summary: "Cloud, containers, CI/CD and observability",
     skills: [
+      { name: "Kubernetes", icon: SiKubernetes },
+      { name: "OpenShift", icon: SiRedhatopenshift },
       { name: "Docker", icon: SiDocker },
-      { name: "AWS Lambda", icon: Cloud },
-      { name: "OpenAPI", icon: SiOpenapiinitiative },
-      { name: "pnpm workspaces", icon: SiPnpm },
-      { name: "Vite", icon: SiVite },
+      { name: "AWS", icon: Cloud },
+      { name: "Azure", icon: Cloud },
+      { name: "CloudFormation", icon: Boxes },
+      { name: "Jenkins", icon: SiJenkins },
+      { name: "Prometheus", icon: SiPrometheus },
+      { name: "Grafana", icon: SiGrafana },
+    ],
+  },
+  {
+    layer: "Quality",
+    summary: "Testing across the stack",
+    skills: [
+      { name: "Jest", icon: SiJest },
+      { name: "Testing Library", icon: SiTestinglibrary },
+      { name: "Cypress", icon: SiCypress },
     ],
   },
 ];
 
 const concepts = [
-  "Concurrency control",
-  "Caching and eviction",
-  "Pub/Sub messaging",
-  "Event replay",
+  "Event-driven architecture",
+  "Idempotent processing",
   "Retry and dead letter queues",
+  "Multi-region provisioning",
   "Contract-first APIs",
-  "Async pipelines",
+  "BFF and middleware layers",
+  "Infrastructure as code",
+  "Secrets management",
+  "Caching and eviction",
+  "Concurrency control",
 ];
 
 const container = {
@@ -130,7 +156,7 @@ export function Skills() {
 
         <div className="mt-12 pt-8 border-t border-border">
           <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-4">
-            Design topics I have built, not just read about
+            Design topics I have worked on in production and in my own projects
           </p>
           <div className="flex flex-wrap gap-2">
             {concepts.map((concept) => (

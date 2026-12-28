@@ -45,8 +45,9 @@ export function Platform() {
         <div className="mb-12">
           <h2 className="text-3xl font-bold tracking-tight mb-4">Platform</h2>
           <p className="text-muted-foreground text-lg max-w-2xl">
-            I like building the parts other code stands on: shared infrastructure with a small API, and a toolchain
-            that keeps the frontend and backend from drifting apart.
+            I build and run the parts other code stands on. At work that has meant self-hosted orchestration with
+            monitoring, auditing and secrets management, CI/CD into Kubernetes and OpenShift, and infrastructure as
+            code on AWS. The same thinking shows up in my own projects.
           </p>
         </div>
 

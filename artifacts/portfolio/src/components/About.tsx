@@ -19,10 +19,10 @@ export function About() {
             className="space-y-6 text-lg text-muted-foreground leading-relaxed"
           >
             <p>
-              I am a full-stack engineer. I build the interface, the service behind it and the infrastructure both depend on, and I care most about where those three meet.
+              I am a senior full-stack engineer with nine years across frontend, backend and infrastructure. I build the interface, the service behind it and the platform both run on, and I care most about where those three meet.
             </p>
             <p>
-              On the frontend that means React, Next.js and TypeScript. On the backend it means Java and Node services, with the concurrency, caching and messaging problems that come with them. I have built a thread-safe cache and an event bus from scratch to understand those problems properly.
+              Today I architect subscription provisioning and usage-based billing middleware for a multi-data-center SaaS platform at Keepit. Before that I built banking platforms at IBM, from the React UI and Node.js BFFs to the Kubernetes, AWS and Azure deployments underneath. On the side I build things like a thread-safe cache and an event bus from scratch, to understand those problems properly.
             </p>
             <p>
               I start from the design: what the system must guarantee, what it gives up to do so, and how it fails. Then I write the code.
