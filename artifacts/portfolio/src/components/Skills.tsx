@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import type { ComponentType } from "react";
 import { Cloud } from "lucide-react";
-import { SiTypescript, SiJavascript, SiReact, SiPython, SiGo, SiRust, SiNodedotjs, SiTailwindcss, SiNextdotjs, SiDocker, SiPostgresql, SiMongodb, SiExpress, SiGraphql, SiOpenapiinitiative, SiPnpm, SiVite } from "react-icons/si";
+import { SiTypescript, SiJavascript, SiReact, SiPython, SiNodedotjs, SiTailwindcss, SiNextdotjs, SiDocker, SiPostgresql, SiMongodb, SiExpress, SiGraphql, SiOpenapiinitiative, SiPnpm, SiVite } from "react-icons/si";
 
 function JavaIcon({ className }: { className?: string }) {
   return (
@@ -37,8 +37,6 @@ const layers: { layer: string; summary: string; skills: Skill[] }[] = [
       { name: "Express", icon: SiExpress },
       { name: "GraphQL", icon: SiGraphql },
       { name: "Python", icon: SiPython },
-      { name: "Go", icon: SiGo },
-      { name: "Rust", icon: SiRust },
     ],
   },
   {
